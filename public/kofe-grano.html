@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Мир кофе GRANO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FBF5EC;--card:#fff;--ink:#2A1A12;--mut:#76604F;--line:#EADBC8;--esp:#3B2216;--cof:#6B3E26;--crema:#C98B4E;--milk:#F3E6D3;--foam:#FFFBF4;--cherry:#C7332B;--leaf:#4F7A3A;--gold:#E8A33D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0}
+.top{background:var(--esp);color:#fff;padding:22px 18px 26px}
+.top small{display:block;font-weight:700;font-size:13px;color:#E9C79B;margin-bottom:6px}
+.top h1{font-size:34px;font-weight:800}
+.top p{margin:10px 0 0;color:#EBD9C4;max-width:36em}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:#F1E4D2}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--crema);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:6px 16px 90px}
+section{padding-top:26px}
+section>h2{font-size:24px;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.path li{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.path svg{width:76px;height:76px}
+.path b{display:block;font-family:Unbounded,sans-serif;font-size:16px;margin-bottom:2px}
+.path span{color:var(--mut);font-size:15px}
+.step{display:inline-block;font-size:12px;font-weight:800;color:var(--cof);background:#F6E6D2;border-radius:999px;padding:1px 8px;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.sp h3{font-size:18px;margin-bottom:8px}
+.sp .tag{display:inline-block;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.ara .tag{background:#E8F0DF;color:#2F5220}
+.rob .tag{background:#F4E1D2;color:#6B3E26}
+.sp ul{margin:0;padding-left:18px}
+.sp li{margin:3px 0}
+.meter{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;align-items:center;margin-top:12px;font-size:14px;color:var(--mut)}
+.bar{height:10px;border-radius:99px;background:#F1E4D2;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--cof)}
+.blend{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center}
+@media(max-width:520px){.blend{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.blend svg{width:170px;height:170px}
+.notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.notes span{background:#FFF1DE;border:1px solid #F0D9B9;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.cups{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.cup svg{width:96px;height:110px}
+.cup h3{font-size:15px;margin:4px 0}
+.cup p{margin:0;font-size:13px;color:var(--mut)}
+.dots{letter-spacing:2px;color:var(--cof);font-size:15px;margin:2px 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tip{border-left:6px solid var(--gold);background:#FFF6E6;border-radius:0;padding:12px 14px;margin-top:12px}
+.tip b{display:block}
+.matcha{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center}
+.matcha svg{width:90px;height:90px}
+.say{display:grid;gap:10px}
+.say p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px}
+.q{margin-bottom:14px}
+.q h3{font-family:Manrope,sans-serif;font-size:16px;font-weight:800;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;font:700 15px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin:6px 0;cursor:pointer}
+.q button.ok{background:#E8F0DF;border-color:var(--leaf)}
+.q button.no{background:#FBE4E1;border-color:var(--cherry)}
+.q .ex{font-size:14px;color:var(--mut);margin:4px 2px 0;min-height:1em}
+#score{font-family:Unbounded,sans-serif;font-size:18px}
+.sign{margin-top:28px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.back{position:fixed;left:12px;bottom:12px;z-index:9;background:var(--esp);color:#fff;padding:10px 14px;border-radius:24px;font:700 14px Manrope,sans-serif;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){.path li{animation:up .5s both}.path li:nth-child(2){animation-delay:.05s}.path li:nth-child(3){animation-delay:.1s}.path li:nth-child(4){animation-delay:.15s}.path li:nth-child(5){animation-delay:.2s}.path li:nth-child(6){animation-delay:.25s}.path li:nth-child(7){animation-delay:.3s}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<a class="back" href="bar-grano.html#bar-hot">← GRANO Guide</a>
+<header class="top">
+  <small>GRANO · шпаргалка для официантов</small>
+  <h1>Мир кофе</h1>
+  <p>Откуда берётся кофе, что у нас в зерне и что внутри каждой чашки. Прочитай один раз — и уверенно рассказывай гостю.</p>
+</header>
+<nav aria-label="Разделы">
+  <a href="#put">Путь кофе</a><a href="#sort">Арабика и робуста</a><a href="#nash">Наша смесь</a><a href="#chashki">Что в чашке</a><a href="#matcha">Матча</a><a href="#test">Тест</a>
+</nav>
+<main>
+
+<section id="put">
+  <h2>Путь кофе: от цветка до чашки</h2>
+  <p class="lead">Кофе — это не боб и не орех. Это косточка ягоды кофейного дерева.</p>
+  <ol class="path">
+    <li><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#EEF4E8"/><path d="M38 64V34" stroke="#4F7A3A" stroke-width="3" stroke-linecap="round"/><path d="M38 46c-8-2-13-8-13-14 7 0 12 5 13 14zM38 42c8-2 13-8 13-14-7 0-12 5-13 14z" fill="#6E9B52"/><g fill="#fff" stroke="#E2E8D9"><circle cx="38" cy="22" r="6"/><circle cx="31" cy="27" r="6"/><circle cx="45" cy="27" r="6"/><circle cx="34" cy="34" r="5"/><circle cx="42" cy="34" r="5"/></g><circle cx="38" cy="28" r="3" fill="#E8C35A"/></svg>
+      <div><i class="step">шаг 1</i><b>Цветение</b><span>Кофейное дерево цветёт белыми цветами, которые пахнут жасмином. Цветы живут всего несколько дней.</span></div></li>
+    <li><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#EEF4E8"/><path d="M14 30c12-6 34-6 48 0" stroke="#4F7A3A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="44" r="8" fill="#8DB86B"/><circle cx="38" cy="47" r="8" fill="#E9A23B"/><circle cx="52" cy="44" r="8" fill="#C7332B"/><path d="M24 36v-4M38 39v-6M52 36v-4" stroke="#4F7A3A" stroke-width="2"/></svg>
+      <div><i class="step">шаг 2</i><b>Кофейная ягода</b><span>На месте цветка появляется ягода — её называют кофейной вишней. Она зреет 6–9 месяцев и меняет цвет: зелёная → жёлтая → красная.</span></div></li>
+    <li><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#FBE9E6"/><circle cx="38" cy="38" r="24" fill="#C7332B"/><circle cx="38" cy="38" r="18" fill="#F4D6A8"/><ellipse cx="31" cy="38" rx="6" ry="10" fill="#B9C98E"/><ellipse cx="45" cy="38" rx="6" ry="10" fill="#B9C98E"/><path d="M31 30v16M45 30v16" stroke="#8FA066" stroke-width="1.5"/></svg>
+      <div><i class="step">шаг 3</i><b>Внутри ягоды</b><span>Под красной кожицей — сладкая мякоть, а в ней два зелёных зерна, повёрнутых друг к другу плоской стороной.</span></div></li>
+    <li><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#F6ECDF"/><path d="M20 42h36l-4 18H24z" fill="#B98552"/><path d="M20 42h36" stroke="#7A532F" stroke-width="2"/><circle cx="30" cy="38" r="5" fill="#C7332B"/><circle cx="40" cy="36" r="5" fill="#C7332B"/><circle cx="48" cy="39" r="5" fill="#D9452F"/><path d="M50 14c-4 6-2 12 2 16" stroke="#E0B07A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      <div><i class="step">шаг 4</i><b>Сбор</b><span>Ягоды созревают неравномерно, поэтому лучшие собирают вручную — только спелые, красные.</span></div></li>
+    <li><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#FFF3DC"/><circle cx="56" cy="20" r="8" fill="#F2B544"/><path d="M12 56h52" stroke="#B98552" stroke-width="4" stroke-linecap="round"/><g fill="#B9C98E"><ellipse cx="20" cy="50" rx="4" ry="5"/><ellipse cx="30" cy="50" rx="4" ry="5"/><ellipse cx="40" cy="50" rx="4" ry="5"/><ellipse cx="50" cy="50" rx="4" ry="5"/></g></svg>
+      <div><i class="step">шаг 5</i><b>Обработка и сушка</b><span>С ягод снимают кожицу и мякоть, а зёрна сушат на солнце. Получается зелёное зерно — в таком виде кофе везут по всему миру.</span></div></li>
+    <li><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#F4E4D4"/><path d="M18 48c0-10 9-16 20-16s20 6 20 16z" fill="#7A4A2C"/><rect x="16" y="48" width="44" height="6" rx="3" fill="#3B2216"/><g fill="#E8622C"><path d="M26 64l3-7 3 7z"/><path d="M36 64l3-8 3 8z"/><path d="M46 64l3-7 3 7z"/></g><path d="M30 26c-3-4 3-6 0-10M40 24c-3-4 3-6 0-10" stroke="#B9A08A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <div><i class="step">шаг 6</i><b>Обжарка</b><span>Зелёное зерно жарят при температуре выше 200 °C. Оно темнеет, сахара в нём карамелизуются — так появляются вкус и тот самый кофейный аромат.</span></div></li>
+    <li><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#F4E4D4"/><path d="M22 34h28v12a14 14 0 0 1-28 0z" fill="#fff" stroke="#3B2216" stroke-width="2"/><path d="M50 38h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#3B2216" stroke-width="2"/><ellipse cx="36" cy="35" rx="13" ry="3" fill="#C98B4E"/><path d="M30 26c-3-4 3-6 0-10M40 26c-3-4 3-6 0-10" stroke="#B9A08A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <div><i class="step">шаг 7</i><b>Эспрессо</b><span>Зёрна мелко мелют, и через молотый кофе под давлением 9 бар проходит горячая вода — около 25–30 секунд. Сверху получается пенка — крема.</span></div></li>
+  </ol>
+  <div class="tip"><b>Где растёт кофе</b>Только в жарких странах вокруг экватора — в «кофейном поясе»: Бразилия, Колумбия, Эфиопия, Уганда, Вьетнам, Индонезия. Бразилия — самый большой производитель кофе в мире.</div>
+</section>
+
+<section id="sort">
+  <h2>Арабика и робуста</h2>
+  <p class="lead">Два главных вида кофе. В нашей смеси есть оба.</p>
+  <div class="two">
+    <div class="card sp ara"><span class="tag">Арабика</span><h3>Мягкая и ароматная</h3>
+      <ul><li>растёт высоко в горах</li><li>сладость, фрукты, орехи, карамель</li><li>лёгкая приятная кислинка</li><li>кофеина меньше</li></ul>
+      <div class="meter"><span>Сладость</span><div class="bar"><i style="width:85%"></i></div><span>Крепость</span><div class="bar"><i style="width:45%"></i></div><span>Горчинка</span><div class="bar"><i style="width:30%"></i></div></div></div>
+    <div class="card sp rob"><span class="tag">Робуста</span><h3>Крепкая и плотная</h3>
+      <ul><li>растёт ниже, очень выносливая</li><li>вкус насыщенный, с горчинкой</li><li>даёт густую плотную пенку</li><li>кофеина почти в 2 раза больше</li></ul>
+      <div class="meter"><span>Сладость</span><div class="bar"><i style="width:30%"></i></div><span>Крепость</span><div class="bar"><i style="width:90%"></i></div><span>Горчинка</span><div class="bar"><i style="width:80%"></i></div></div></div>
+  </div>
+</section>
+
+<section id="nash">
+  <h2>Наша смесь</h2>
+  <p class="lead">Варим на зерне Julius Meinl — австрийской кофейной компании с историей с 1862 года.</p>
+  <div class="card blend">
+    <svg viewBox="0 0 42 42" role="img" aria-label="80% арабики, 20% робусты"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#F1E4D2" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#6E9B52" stroke-width="6" stroke-dasharray="80 20" stroke-dashoffset="25"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#6B3E26" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="45"/><text x="21" y="20" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="6" font-weight="800" fill="#2A1A12">80/20</text><text x="21" y="26" text-anchor="middle" font-family="Manrope, sans-serif" font-size="3" fill="#76604F">эспрессо-смесь</text></svg>
+    <div>
+      <h3 style="font-size:20px">«Бразилия — Уганда»</h3>
+      <p style="margin:6px 0 0"><b style="color:#4F7A3A">80% арабики</b> — сладость, мягкость, орехово-карамельная основа.<br><b style="color:#6B3E26">20% робусты</b> — крепость и плотная кремовая пенка.</p>
+      <div class="notes"><span>фундук</span><span>карамель</span><span>лёгкая нотка винограда</span></div>
+    </div>
+  </div>
+  <div class="tip"><b>Скажи гостю</b>«Мы варим на зерне Julius Meinl: в смеси больше арабики, поэтому кофе мягкий, с нотами фундука и карамели».</div>
+</section>
+
+<section id="chashki">
+  <h2>Что в чашке</h2>
+  <p class="lead">Крепость зависит от того, сколько в чашке кофе и сколько молока. Один шот эспрессо — 30 мл.</p>
+  <div class="cups">
+    <div class="cup"><svg viewBox="0 0 96 110" aria-hidden="true"><path d="M30 60h36v22a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z" fill="#fff" stroke="#3B2216" stroke-width="2"/><path d="M32 70h32v12a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8z" fill="#3B2216"/><rect x="32" y="66" width="32" height="5" fill="#C98B4E"/><path d="M66 68h5a5 5 0 0 1 0 10h-5" fill="none" stroke="#3B2216" stroke-width="2"/></svg><h3>Эспрессо</h3><div class="dots">●●●●●</div><p>30 мл · со стаканом холодной воды</p></div>
+    <div class="cup"><svg viewBox="0 0 96 110" aria-hidden="true"><path d="M24 30h48v52a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12z" fill="#fff" stroke="#3B2216" stroke-width="2"/><path d="M26 34h44v48a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#7A4A2C"/><rect x="26" y="34" width="44" height="12" fill="#3B2216" opacity=".35"/><path d="M72 46h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#3B2216" stroke-width="2"/></svg><h3>Американо</h3><div class="dots">●●●●○</div><p>эспрессо 30 мл + вода 120 мл</p></div>
+    <div class="cup"><svg viewBox="0 0 96 110" aria-hidden="true"><path d="M24 30h48v52a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12z" fill="#fff" stroke="#3B2216" stroke-width="2"/><path d="M26 66h44v16a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#3B2216"/><rect x="26" y="48" width="44" height="18" fill="#C98B4E"/><rect x="26" y="34" width="44" height="14" fill="#FFFBF4"/><path d="M72 46h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#3B2216" stroke-width="2"/></svg><h3>Капучино</h3><div class="dots">●●●○○</div><p>кофе 30 мл + молоко 180 мл, пышная пена</p></div>
+    <div class="cup"><svg viewBox="0 0 96 110" aria-hidden="true"><path d="M28 14h40l-4 80H32z" fill="#fff" stroke="#3B2216" stroke-width="2"/><path d="M31 76h34l-1 16H32z" fill="#3B2216"/><path d="M30 26h36l-1 50H31z" fill="#E9CFA9"/><path d="M29 18h38l-1 8H30z" fill="#FFFBF4"/></svg><h3>Латте</h3><div class="dots">●●○○○</div><p>кофе 20 мл + молоко 180 мл, много молока</p></div>
+    <div class="cup"><svg viewBox="0 0 96 110" aria-hidden="true"><path d="M24 30h48v52a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12z" fill="#fff" stroke="#3B2216" stroke-width="2"/><path d="M26 34h44v48a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#E2C29A"/><rect x="26" y="34" width="44" height="8" fill="#FFFBF4"/><path d="M72 46h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#3B2216" stroke-width="2"/></svg><h3>Раф</h3><div class="dots">●●○○○</div><p>кофе, молоко и сливки взбивают вместе</p></div>
+    <div class="cup"><svg viewBox="0 0 96 110" aria-hidden="true"><path d="M28 14h40l-4 80H32z" fill="#fff" stroke="#3B2216" stroke-width="2"/><path d="M30 26h36l-3 66H33z" fill="#C9A47E"/><g fill="#EAF6FB" stroke="#B9DCEA"><rect x="34" y="34" width="12" height="12" rx="2"/><rect x="50" y="44" width="12" height="12" rx="2"/><rect x="38" y="58" width="12" height="12" rx="2"/></g><path d="M60 4l-6 30" stroke="#3B2216" stroke-width="3" stroke-linecap="round"/></svg><h3>Айс кофе</h3><div class="dots">●●●○○</div><p>холодный, с молоком и льдом</p></div>
+  </div>
+  <div class="legend"><span><i style="background:#3B2216"></i>эспрессо</span><span><i style="background:#C98B4E"></i>молоко</span><span><i style="background:#FFFBF4;border:1px solid #ddd"></i>молочная пена</span><span><i style="background:#7A4A2C"></i>вода с кофе</span></div>
+  <div class="tip"><b>Любой кофе можно сделать айс</b>Холодным, со льдом. А кофе с молоком и матчу — на альтернативном молоке, это отдельная цена.</div>
+</section>
+
+<section id="matcha">
+  <h2>Матча Julius Meinl</h2>
+  <div class="card matcha">
+    <svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="43" fill="#EEF4E8"/><path d="M18 42h54a27 22 0 0 1-54 0z" fill="#fff" stroke="#4F7A3A" stroke-width="2"/><ellipse cx="45" cy="42" rx="25" ry="5" fill="#8DB86B"/><path d="M36 40c4 3 14 3 18 0" stroke="#C9E2B4" stroke-width="2" fill="none"/></svg>
+    <div><p style="margin:0">Японский зелёный чай в порошке. Вкус мягкий, сливочный, со свежими зелёными нотками. Бывает горячая и холодная — айс, со льдом.</p></div>
+  </div>
+  <div class="tip"><b>Важно</b>Кипятком не заливаем: вода 70–85 °C. От кипятка матча горчит.</div>
+</section>
+
+<section id="say">
+  <h2>Как предложить гостю</h2>
+  <div class="say">
+    <p>«К десерту советую капучино: мягкий, с пышной молочной пенкой».</p>
+    <p>«Если хочется покрепче — американо или эспрессо, у нас смесь с ореховыми и карамельными нотами».</p>
+    <p>«Жарко? Любой кофе сделаем айс — холодным, со льдом».</p>
+  </div>
+</section>
+
+<section id="test">
+  <h2>Проверь себя</h2>
+  <p class="lead">Нажми на ответ — сразу увидишь, верно или нет.</p>
+  <div id="quiz"></div>
+  <p id="score" aria-live="polite"></p>
+</section>
+
+<p class="sign">Подготовила: сервис-менеджер Евгения Борисовна. По вопросам: 8 777 521 89 09</p>
+</main>
+<script>
+var Q=[
+ ['Что такое кофейное зерно?',['Орех кофейного дерева','Косточка ягоды кофейного дерева','Семечко цветка'],1,'Кофе — это косточка ягоды, её называют кофейной вишней.'],
+ ['Сколько зёрен обычно внутри одной кофейной ягоды?',['Одно','Два','Десять'],1,'Два зерна, повёрнутые друг к другу плоской стороной.'],
+ ['Какой состав у нашей эспрессо-смеси?',['100% арабика','80% арабики и 20% робусты','50 на 50'],1,'80% арабики дают мягкость и сладость, 20% робусты — крепость и пенку.'],
+ ['Сколько мл в одном шоте эспрессо?',['30 мл','50 мл','100 мл'],0,'Один шот — 30 мл. Подаём со стаканом холодной воды.'],
+ ['Какой напиток самый мягкий по крепости?',['Американо','Капучино','Латте'],2,'В латте много молока и немного кофе.'],
+ ['Какой водой заваривают матчу?',['Кипятком','70–85 °C','Холодной'],1,'От кипятка матча горчит.']
+];
+var box=document.getElementById('quiz'),right=0,done=0;
+Q.forEach(function(q,qi){
+  var d=document.createElement('div');d.className='q card';
+  d.innerHTML='<h3>'+(qi+1)+'. '+q[0]+'</h3>';
+  var ex=document.createElement('p');ex.className='ex';
+  q[1].forEach(function(a,ai){
+    var b=document.createElement('button');b.type='button';b.textContent=a;
+    b.onclick=function(){
+      if(d.dataset.done)return;d.dataset.done=1;done++;
+      if(ai===q[2]){b.className='ok';right++;ex.textContent='Верно! '+q[3];}
+      else{b.className='no';d.querySelectorAll('button')[q[2]].className='ok';ex.textContent='Не совсем. '+q[3];}
+      if(done===Q.length)document.getElementById('score').textContent='Результат: '+right+' из '+Q.length+(right===Q.length?' — отлично!':'');
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(ex);box.appendChild(d);
+});
+</script>
+</body>
+</html>
