@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Виски — GRANO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FAF4EA;--card:#fff;--ink:#2B1B0E;--mut:#7A6450;--line:#EADCC6;--oak:#7A4A22;--amber:#C9822B;--gold:#E3A53A;--copper:#B8642E;--malt:#2F6B57;--blend:#B4492E;--bm:#5B4FA8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0}
+.top{background:#3A2412;color:#fff;padding:22px 18px 26px}
+.top small{display:block;font-weight:700;font-size:13px;color:#F0C98E;margin-bottom:6px}
+.top h1{font-size:38px;font-weight:800}
+.top p{margin:10px 0 0;color:#EEDCC3;max-width:36em}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:#F2E4CD}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:6px 16px 90px}
+section{padding-top:28px}
+section>h2{font-size:24px;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ten{font-size:19px;line-height:1.5;margin:0}
+.ten b{color:var(--oak)}
+.chain{display:grid;gap:10px;counter-reset:s}
+.chain .st{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;position:relative}
+.chain .st:not(:last-child)::after{content:"";position:absolute;left:45px;bottom:-11px;width:2px;height:10px;background:var(--amber)}
+.chain svg{width:64px;height:64px}
+.chain b{display:block;font-family:Unbounded,sans-serif;font-size:16px}
+.chain span{color:var(--mut);font-size:15px}
+.pct{display:inline-block;font-weight:800;font-size:12px;color:#fff;background:var(--amber);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+figure{margin:14px 0 0}
+figure img{display:block;width:100%;height:220px;object-fit:cover;border-radius:16px;background:#EADCC6}
+figcaption{font-size:12px;color:var(--mut);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{background:#FFF1DC;border:1px solid #EFD7B2;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.casks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.casks .card h3{font-size:15px;margin-bottom:6px}
+.casks p{margin:0;font-size:14px;color:var(--mut)}
+.angel{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;margin-top:12px;background:#FFF6E6;border-left:6px solid var(--gold);padding:12px 14px}
+.angel svg{width:70px;height:70px}
+.types{display:grid;gap:12px}
+.type{border-left:8px solid var(--c);border-radius:0 18px 18px 0}
+.type h3{font-size:17px}
+.type .en{font-size:13px;color:var(--mut);font-weight:700;margin:2px 0 8px}
+.type p{margin:0}
+.type .our{margin-top:8px;font-size:14px;color:var(--mut)}
+.world{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.world .card{padding:12px}
+.world b{display:block;font-family:Unbounded,sans-serif;font-size:14px;margin-bottom:2px}
+.world span{font-size:14px;color:var(--mut)}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter button{font:800 14px Manrope,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bottles{display:grid;gap:12px}
+.bt{display:grid;grid-template-columns:70px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.bt svg{width:70px;height:130px}
+.bt h3{font-size:16px}
+.pr{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;color:#fff;background:var(--c)}
+.bt p{margin:6px 0 0;font-size:15px}
+.dots{font-size:14px;color:var(--mut);margin-top:6px}
+.dots i{font-style:normal;letter-spacing:2px;color:var(--oak);font-size:15px}
+.pair{font-size:14px;margin-top:6px}
+.pair b{color:var(--oak)}
+.serve{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.serve{grid-template-columns:1fr}.casks{grid-template-columns:1fr}}
+.serve .card{text-align:center}
+.serve svg{width:70px;height:70px}
+.serve h3{font-size:15px;margin:6px 0 4px}
+.serve p{margin:0;font-size:14px;color:var(--mut)}
+.say{display:grid;gap:10px;margin-top:12px}
+.say p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px}
+.video{display:grid;place-items:center;text-align:center;min-height:180px;border:2px dashed var(--line);border-radius:18px;color:var(--mut);padding:16px;margin-top:12px}
+.video b{color:var(--ink);font-family:Unbounded,sans-serif;font-size:15px}
+.q{margin-bottom:14px}
+.q h3{font-family:Manrope,sans-serif;font-size:16px;font-weight:800;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;font:700 15px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin:6px 0;cursor:pointer}
+.q button.ok{background:#E3F1EA;border-color:var(--malt)}
+.q button.no{background:#FBE4E1;border-color:var(--blend)}
+.q .ex{font-size:14px;color:var(--mut);margin:4px 2px 0;min-height:1em}
+#score{font-family:Unbounded,sans-serif;font-size:18px}
+.sign{margin-top:28px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.credits{font-size:12px;color:var(--mut);margin-top:10px}
+.back{position:fixed;left:12px;bottom:12px;z-index:9;background:#3A2412;color:#fff;padding:10px 14px;border-radius:24px;font:700 14px Manrope,sans-serif;text-decoration:none}
+</style>
+</head>
+<body>
+<a class="back" href="bar-grano.html#bar-strong">← GRANO Guide</a>
+<header class="top">
+  <small>GRANO · шпаргалка для официантов</small>
+  <h1>Виски</h1>
+  <p>Как его делают, зачем нужна бочка, чем односолодовый отличается от купажа и что из нашего виски предложить гостю.</p>
+</header>
+<nav aria-label="Разделы">
+  <a href="#ten">За 10 секунд</a><a href="#how">Как делают</a><a href="#cask">Бочка</a><a href="#types">Какой бывает</a><a href="#ours">Наш виски</a><a href="#serve">Как подать</a><a href="#test">Тест</a>
+</nav>
+<main>
+
+<section id="ten">
+  <h2>За 10 секунд</h2>
+  <div class="card"><p class="ten">Виски — крепкий напиток из <b>зерна</b>, который годами отдыхает в <b>дубовой бочке</b>. От бочки он получает цвет, ваниль и карамель — поэтому каждый виски пахнет по-своему.</p></div>
+</section>
+
+<section id="how">
+  <h2>Как делают виски</h2>
+  <p class="lead">Пять шагов от поля до бутылки.</p>
+  <div class="chain">
+    <div class="st"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F6E8C8"/><path d="M32 54V18" stroke="#B48A3A" stroke-width="2.5"/><g fill="#D9A93F"><ellipse cx="27" cy="22" rx="4" ry="6"/><ellipse cx="37" cy="22" rx="4" ry="6"/><ellipse cx="27" cy="32" rx="4" ry="6"/><ellipse cx="37" cy="32" rx="4" ry="6"/><ellipse cx="27" cy="42" rx="4" ry="6"/><ellipse cx="37" cy="42" rx="4" ry="6"/><ellipse cx="32" cy="14" rx="3.5" ry="5"/></g></svg>
+      <div><b>Солод</b><span>Ячмень замачивают, он прорастает, потом его сушат. Это и есть солод — основа виски.</span></div></div>
+    <div class="st"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F6E8C8"/><rect x="16" y="20" width="32" height="32" rx="6" fill="#C9A06A"/><rect x="16" y="20" width="32" height="8" rx="4" fill="#8C6A3E"/><g fill="#FFF4DA"><circle cx="26" cy="38" r="2.5"/><circle cx="36" cy="42" r="2"/><circle cx="31" cy="33" r="1.8"/><circle cx="40" cy="35" r="1.5"/></g></svg>
+      <div><b>Брага <i class="pct">≈ 8%</i></b><span>Солод мелят, заливают горячей водой и добавляют дрожжи. Получается брага — как пиво, только без хмеля.</span></div></div>
+    <div class="st"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F7E2D2"/><path d="M18 50c0-12 6-18 14-18s14 6 14 18z" fill="#C56A34"/><path d="M28 32c0-8 2-14 4-16 2 2 4 8 4 16" fill="#C56A34"/><path d="M32 16h10l8 6" stroke="#C56A34" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="16" y="50" width="32" height="4" rx="2" fill="#7A4A22"/></svg>
+      <div><b>Перегонка <i class="pct">≈ 70%</i></b><span>Брагу дважды перегоняют в медных кубах. Получается крепкий прозрачный спирт — дистиллят.</span></div></div>
+    <div class="st"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F4E4CC"/><ellipse cx="32" cy="32" rx="16" ry="20" fill="#A0652E"/><path d="M16 26h32M16 38h32" stroke="#4A2E16" stroke-width="3"/><path d="M22 14c-3 6-3 30 0 36M42 14c3 6 3 30 0 36" stroke="#7A4A22" stroke-width="1.5" fill="none"/></svg>
+      <div><b>Бочка — от 3 лет</b><span>Спирт заливают в дубовые бочки. В Шотландии и Ирландии по закону выдерживают не меньше 3 лет. Здесь он становится золотым и вкусным.</span></div></div>
+    <div class="st"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F6E8C8"/><path d="M27 10h10v10c6 3 8 8 8 14v18a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4V34c0-6 2-11 8-14z" fill="#D18B2E"/><rect x="21" y="34" width="22" height="12" rx="2" fill="#FFF4DA"/><rect x="27" y="8" width="10" height="4" fill="#4A2E16"/></svg>
+      <div><b>Бутылка <i class="pct">40%</i></b><span>Виски из бочки разбавляют чистой водой до нужной крепости и разливают по бутылкам.</span></div></div>
+  </div>
+  <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Glenfiddich_Distillery_stills.jpg?width=900" alt="Медные перегонные кубы на винокурне Glenfiddich в Шотландии" loading="lazy"><figcaption>Медные перегонные кубы на винокурне Glenfiddich. Медь убирает из спирта неприятные запахи.</figcaption></figure>
+  <div class="video"><div><b>Видео-урок</b><br>Здесь будет видео: как делают виски на винокурне.</div></div>
+</section>
+
+<section id="cask">
+  <h2>Бочка — главный секрет</h2>
+  <p class="lead">Свежий дистиллят прозрачный и резкий. Всё самое вкусное виски получает от дуба.</p>
+  <div class="card">
+    <b>Что даёт бочка</b>
+    <div class="chips"><span>цвет — от соломы до янтаря</span><span>ваниль</span><span>карамель</span><span>мёд</span><span>дерево и специи</span><span>мягкость</span></div>
+  </div>
+  <div class="casks">
+    <div class="card"><h3>Из-под бурбона</h3><p>Американский дуб. Даёт ваниль, карамель, сладость. Так выдерживают большинство шотландских виски.</p></div>
+    <div class="card"><h3>Из-под хереса</h3><p>Испанский дуб из-под крепкого вина. Даёт сухофрукты, изюм, специи и тёмный цвет.</p></div>
+  </div>
+  <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Barrels_of_whisky_-_geograph.org.uk_-_667439.jpg?width=900" alt="Бочки с виски на складе" loading="lazy"><figcaption>Бочки с виски. Чем дольше виски в бочке, тем он темнее и мягче.</figcaption></figure>
+  <div class="angel"><svg viewBox="0 0 70 70" aria-hidden="true"><ellipse cx="35" cy="48" rx="16" ry="18" fill="#A0652E"/><path d="M19 42h32M19 54h32" stroke="#4A2E16" stroke-width="2.5"/><path d="M28 26c-4-6 4-8 0-14M38 26c-4-6 4-8 0-14" stroke="#C8B8A2" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="12" rx="7" ry="2.5" fill="none" stroke="#E3A53A" stroke-width="2"/></svg>
+    <div><b>«Доля ангелов»</b><br>Пока виски лежит в бочке, часть испаряется через дерево — примерно 2% в год. Шотландцы шутят, что это забирают ангелы.</div></div>
+</section>
+
+<section id="types">
+  <h2>Какой бывает виски</h2>
+  <p class="lead">Главное — из чего и с одного ли завода.</p>
+  <div class="types">
+    <div class="card type" style="--c:var(--malt)"><h3>Односолодовый</h3><div class="en">Single Malt</div><p>Только ячменный солод, с одного завода. У каждого свой характер, как почерк.</p><div class="our">У нас: Glenfiddich 12, Glenmorangie 10, The Glenlivet 12</div></div>
+    <div class="card type" style="--c:var(--bm)"><h3>Смесь солодов</h3><div class="en">Blended Malt</div><p>Смесь односолодовых виски с разных заводов. Без зернового спирта.</p><div class="our">У нас: Monkey Shoulder</div></div>
+    <div class="card type" style="--c:var(--blend)"><h3>Купаж</h3><div class="en">Blended</div><p>Солодовый виски + зерновой. Мягкий, ровный, самый популярный стиль в мире.</p><div class="our">У нас: Chivas Regal 12, Ballantine’s, Jameson, Jameson Black Barrel</div></div>
+  </div>
+  <div class="world">
+    <div class="card"><b>Шотландия</b><span>скотч, пишут whisky</span></div>
+    <div class="card"><b>Ирландия</b><span>мягче, пишут whiskey</span></div>
+    <div class="card"><b>США</b><span>бурбон из кукурузы</span></div>
+    <div class="card"><b>Япония</b><span>тонкий, деликатный</span></div>
+  </div>
+  <div class="card" style="margin-top:12px"><b>Что значит «12 YO» на бутылке</b><br>Самому молодому виски в бутылке не меньше 12 лет. YO — years old, «лет».</div>
+</section>
+
+<section id="ours">
+  <h2>Наш виски</h2>
+  <p class="lead">Точки — насыщенность: ●○○○○ лёгкий → ●●●●● насыщенный.</p>
+  <div class="filter" role="group" aria-label="Фильтр">
+    <button type="button" data-f="all" aria-pressed="true">Все</button>
+    <button type="button" data-f="malt" aria-pressed="false">Односолодовые</button>
+    <button type="button" data-f="blend" aria-pressed="false">Купажи и смеси</button>
+  </div>
+  <div class="bottles" id="bottles"></div>
+</section>
+
+<section id="serve">
+  <h2>Как подать</h2>
+  <p class="lead">Порция 50 мл. Спроси гостя, как он любит.</p>
+  <div class="serve">
+    <div class="card"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M18 22h34l-3 34H21z" fill="#fff" stroke="#3A2412" stroke-width="2"/><path d="M20 42h30l-1 14H21z" fill="#D18B2E"/></svg><h3>Чистым</h3><p>в стакане рокс, без льда. Можно пару капель воды.</p></div>
+    <div class="card"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M18 22h34l-3 34H21z" fill="#fff" stroke="#3A2412" stroke-width="2"/><path d="M20 36h30l-2 20H22z" fill="#D18B2E"/><g fill="#EAF6FB" stroke="#B9DCEA"><rect x="24" y="30" width="10" height="10" rx="2"/><rect x="36" y="34" width="10" height="10" rx="2"/></g></svg><h3>Со льдом</h3><p>в рокс, 2–3 кубика. Лёд делает вкус мягче.</p></div>
+    <div class="card"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M22 10h26l-2 50H24z" fill="#fff" stroke="#3A2412" stroke-width="2"/><path d="M23 24h24l-2 36H25z" fill="#6B3A1E"/><g fill="#EAF6FB" stroke="#B9DCEA"><rect x="27" y="28" width="9" height="9" rx="2"/><rect x="35" y="40" width="9" height="9" rx="2"/></g></svg><h3>С колой</h3><p>в высоком стакане со льдом. Отлично подходят Jameson и Ballantine’s.</p></div>
+  </div>
+  <h3 style="font-size:18px;margin-top:20px">Как предложить</h3>
+  <div class="say">
+    <p>«К стейку советую Jameson Black Barrel: густой, с карамелью и ванилью — отлично подходит к мясу».</p>
+    <p>«Если хочется полегче — The Glenlivet: фруктовый, с ананасом и цитрусом».</p>
+    <p>«Как Вам подать: чистым, со льдом или с колой?»</p>
+  </div>
+  <div class="video"><div><b>Видео-урок</b><br>Здесь будет видео от нашего бара: как наливаем и подаём виски.</div></div>
+</section>
+
+<section id="test">
+  <h2>Проверь себя</h2>
+  <p class="lead">Нажми на ответ — сразу увидишь, верно или нет.</p>
+  <div id="quiz"></div>
+  <p id="score" aria-live="polite"></p>
+</section>
+
+<p class="credits">Фото: Wikimedia Commons, лицензия CC BY-SA 2.0 — «Glenfiddich Distillery stills», автор Colin Smith; «Barrels of whisky», geograph.org.uk.</p>
+<p class="sign">Подготовила: сервис-менеджер Евгения Борисовна. По вопросам: 8 777 521 89 09</p>
+</main>
+<script>
+var W=[
+ ['The Glenlivet 12 YO','Гленли́вет','malt','Односолодовый · Шотландия',2,'Яркий, летний, фруктовый: ананас, цитрус, ваниль, марципан.','Форель, Тальятелле с грибами и цыплёнком, Буррата по-сицилийски'],
+ ['Glenfiddich 12 YO','Гленфи́ддик','malt','Односолодовый · Шотландия',2,'Лёгкий, свежий, фруктовый: спелая груша, яблоко и мягкий дуб.',''],
+ ['Glenmorangie The Original 10 YO','Гленмора́ндж','malt','Односолодовый · Шотландия',2,'Очень мягкий, цветочно-цитрусовый: ваниль, персик, мёд, кремовое послевкусие.','Спагетти с креветками, Цыплёнок из печи, Запечённый камамбер'],
+ ['Jameson Irish Whiskey','Дже́ймсон А́йриш','blend','Купаж · Ирландия',3,'Лёгкий, чистый, универсальный: ваниль, травы, сухофрукты.','Пицца, Стейк из цыплёнка, Сет к пиву'],
+ ['Ballantine’s','Ба́ллантайнс','blend','Купаж · Шотландия',3,'Сбалансированный, слегка сладкий: молочный шоколад, красные яблоки, ваниль. Часто идёт с колой.','Антипасто, Сырное плато'],
+ ['Chivas Regal 12 YO','Чи́вас Ри́гал','blend','Купаж · Шотландия',4,'Богатый, округлый: спелые яблоки, мёд, ваниль, лесной орех.','Рибай стейк, Стейк из утки, Сырное плато'],
+ ['Monkey Shoulder','Ма́нки Шо́улдер','bm','Смесь солодов · Шотландия',4,'Очень гладкий и мягкий: ваниль, апельсиновая цедра, мёд, корица.','Стейк из утки, Антипасто, Сырное плато'],
+ ['Jameson Black Barrel','Дже́ймсон Блэк Бэ́ррел','blend','Купаж · Ирландия',4,'Густой, сладковатый: карамель, ваниль, орехи, специи.','Рибай стейк, Шеф-бургер']
+];
+var COL={malt:'var(--malt)',blend:'var(--blend)',bm:'var(--bm)'};
+function bottle(c){return '<svg viewBox="0 0 70 130" aria-hidden="true"><rect x="29" y="4" width="12" height="10" rx="2" fill="#3A2412"/><path d="M29 14h12v14c10 5 14 12 14 22v66a8 8 0 0 1-8 8H23a8 8 0 0 1-8-8V50c0-10 4-17 14-22z" fill="#D18B2E" opacity=".9"/><rect x="19" y="62" width="32" height="34" rx="3" fill="#FFF7E8"/><rect x="19" y="62" width="32" height="8" rx="3" fill="'+c+'"/></svg>';}
+var box=document.getElementById('bottles');
+function draw(f){box.innerHTML=W.filter(function(w){return f==='all'||(f==='malt'?w[2]==='malt':w[2]!=='malt');}).map(function(w){var c=COL[w[2]];var d='●●●●●'.slice(0,w[4])+'○○○○○'.slice(0,5-w[4]);
+ return '<article class="bt">'+bottle(c)+'<div><h3>'+w[0]+'</h3><div class="pr">'+w[1]+' · 40%</div><span class="badge" style="--c:'+c+'">'+w[3]+'</span><p>'+w[5]+'</p><div class="dots">Насыщенность: <i>'+d+'</i></div>'+(w[6]?'<div class="pair"><b>С чем предложить:</b> '+w[6]+'</div>':'')+'</div></article>';}).join('');}
+draw('all');
+document.querySelectorAll('.filter button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.filter button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');draw(b.dataset.f);};});
+var Q=[
+ ['Из чего делают виски?',['Из винограда','Из зерна','Из сахарного тростника'],1,'Виски — из зерна: ячмень, кукуруза, рожь, пшеница.'],
+ ['Откуда у виски цвет, ваниль и карамель?',['Добавляют сироп','От дубовой бочки','От медного куба'],1,'Всё это даёт дубовая бочка.'],
+ ['Сколько минимум выдерживают виски в Шотландии?',['1 год','3 года','10 лет'],1,'По закону — не меньше 3 лет.'],
+ ['Что такое Single Malt?',['Смесь солода и зерна','Солодовый виски с одного завода','Виски из кукурузы'],1,'Односолодовый: только ячменный солод, один завод.'],
+ ['Гость хочет что-то густое и сладковатое к стейку. Что предложишь?',['The Glenlivet 12','Jameson Black Barrel','Glenfiddich 12'],1,'Jameson Black Barrel: карамель, ваниль, орехи — идеально к мясу.']
+];
+var qb=document.getElementById('quiz'),right=0,done=0;
+Q.forEach(function(q,qi){var d=document.createElement('div');d.className='q card';d.innerHTML='<h3>'+(qi+1)+'. '+q[0]+'</h3>';var ex=document.createElement('p');ex.className='ex';
+ q[1].forEach(function(a,ai){var b=document.createElement('button');b.type='button';b.textContent=a;b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;done++;
+  if(ai===q[2]){b.className='ok';right++;ex.textContent='Верно! '+q[3];}else{b.className='no';d.querySelectorAll('button')[q[2]].className='ok';ex.textContent='Не совсем. '+q[3];}
+  if(done===Q.length)document.getElementById('score').textContent='Результат: '+right+' из '+Q.length+(right===Q.length?' — отлично!':'');};d.appendChild(b);});
+ d.appendChild(ex);qb.appendChild(d);});
+</script>
+</body>
+</html>
