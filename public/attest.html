@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#6f7340"><link rel="icon" href="icon-192.png">
+<title>GRANO · Аттестация</title>
+<style>
+:root{--ol:#6f7340;--ink:#24261c;--mut:#6b6d60;--bg:#f6f4ee;--card:#fff;--line:#e3e0d5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:8px 0 4px;color:var(--ol)}p.mut{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.num{font-size:13px;color:var(--mut)}.q{font-size:17px;margin:4px 0 10px}
+input,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px 18px;background:var(--ol);color:#fff;width:100%;cursor:pointer}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin-top:6px}
+.done{text-align:center;padding:40px 10px}.done b{font-size:22px;color:var(--ol)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 0}.prog i{display:block;height:100%;background:var(--ol);width:0}
+</style></head><body><div class="wrap" id="app">
+<h1>GRANO · Аттестация</h1><p class="mut">Письменная часть. Отвечайте своими словами, коротко и по делу. Вариантов ответа нет.</p>
+<div class="card"><label for="nm">Ваше имя и фамилия</label><input id="nm" autocomplete="name" placeholder="Например: Алина Серикова"><div class="err" id="e0"></div><button id="go">Начать</button></div>
+</div>
+<script src="att-q.js"></script>
+<script>
+const SB='https://qapsxeriquyidfxgtccj.supabase.co',KEY='sb_publishable_pkhdRyL8FhjAHaKgXmuh6Q_Oi0zlZ9S';
+const app=document.getElementById('app');const LS='att_test_v1';
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(){const by=c=>shuffle(ATT_Q.filter(q=>q[1]===c));return shuffle([...by('koncept').slice(0,2),...by('menu').slice(0,3),...by('std').slice(0,3),...by('bar').slice(0,2)])}
+let st=null;try{st=JSON.parse(localStorage.getItem(LS))}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+function render(){
+ if(st.sent){app.innerHTML='<div class="card done"><b>Спасибо, '+esc(st.name)+'!</b><p>Ответы отправлены. Ожидайте приглашения на устную часть.</p><p><a href="#" id="again" style="color:var(--mut)">Тест на этом телефоне проходит другой сотрудник</a></p></div>';document.getElementById('again').onclick=e=>{e.preventDefault();localStorage.removeItem(LS);location.reload()};return}
+ let h='<h1>GRANO · Аттестация</h1><p class="mut">'+esc(st.name)+' · 10 вопросов · отвечайте своими словами</p><div class="prog"><i id="pg"></i></div>';
+ st.qs.forEach((q,i)=>{h+='<div class="card"><div class="num">Вопрос '+(i+1)+' из '+st.qs.length+'</div><div class="q">'+esc(q[2])+'</div><textarea data-i="'+i+'" placeholder="Ваш ответ">'+esc(st.ans[i]||'')+'</textarea></div>'});
+ h+='<div class="err" id="e1"></div><button id="send">Отправить ответы</button>';app.innerHTML=h;
+ const pg=()=>{const n=st.ans.filter(a=>a&&a.trim()).length;document.getElementById('pg').style.width=(n*10)+'%'};pg();
+ app.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>{st.ans[+t.dataset.i]=t.value;save();pg();document.getElementById('e1').textContent=''}));
+ document.getElementById('send').onclick=async()=>{
+  const e=document.getElementById('e1');const empty=st.ans.map((a,i)=>a&&a.trim()?0:i+1).filter(Boolean);
+  if(empty.length){e.textContent='Ответьте на все вопросы: пропущены '+empty.join(', ');return}
+  const b=document.getElementById('send');b.disabled=true;b.textContent='Отправляю…';
+  const answers=st.qs.map((q,i)=>({id:q[0],cat:q[1],q:q[2],a:st.ans[i].trim()}));
+  try{const r=await fetch(SB+'/rest/v1/rpc/att_submit_test',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_waiter:st.name,p_answers:answers})});
+   if(!r.ok)throw new Error(r.status);st.sent=true;save();render()}
+  catch(x){b.disabled=false;b.textContent='Отправить ответы';e.textContent='Не получилось отправить. Проверьте интернет и нажмите ещё раз.'}
+ }
+}
+if(st&&st.qs){render()}else{
+ document.getElementById('go').onclick=()=>{const n=document.getElementById('nm').value.trim();if(n.length<3){document.getElementById('e0').textContent='Введите имя и фамилию';return}
+  st={name:n,qs:pick(),ans:[],sent:false};save();render();window.scrollTo(0,0)};
+ document.getElementById('nm').addEventListener('input',()=>document.getElementById('e0').textContent='');
+}
+</script></body></html>

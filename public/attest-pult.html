@@ -1,0 +1,141 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#6f7340"><link rel="icon" href="icon-192.png">
+<title>GRANO · Пульт аттестации</title>
+<style>
+:root{--ol:#6f7340;--ink:#24261c;--mut:#6b6d60;--bg:#f6f4ee;--card:#fff;--line:#e3e0d5;--red:#b3261e;--redbg:#fbeceb;--grn:#2f6b2a;--grnbg:#ecf4e8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 80px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:20px;margin:0;color:var(--ol)}
+.tabs{display:flex;gap:6px}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line);width:auto;padding:8px 14px}
+.tabs button.on{background:var(--ol);color:#fff;border-color:var(--ol)}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 14px;background:var(--ol);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+input,textarea,select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+textarea{width:100%;min-height:44px;resize:vertical}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.st{font-size:13px;color:var(--mut);margin:22px 0 4px;font-weight:600}
+.q{font-size:16px;font-weight:600;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.box{border-radius:10px;padding:8px 10px}.box.r{background:var(--redbg)}.box.g{background:var(--grnbg)}
+.box h4{margin:0 0 4px;font-size:13px}.box.r h4{color:var(--red)}.box.g h4{color:var(--grn)}
+label.ck{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer;font-size:14px}label.ck input{margin-top:3px;width:18px;height:18px;flex:none}
+.sc{display:flex;gap:6px;align-items:center;margin:10px 0 6px;flex-wrap:wrap}.sc button{width:46px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.sc button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.sc .hint{font-size:13px;color:var(--mut)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.saved{font-size:12px;color:var(--grn);min-height:16px}.err{color:var(--red);font-size:14px;min-height:18px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:center;font-size:14px}th:first-child,td:first-child{text-align:left}
+.tw{overflow-x:auto}.pill{display:inline-block;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:600}
+.g1{background:#e5f0dc;color:#2f6b2a}.g2{background:#eef0e2;color:#4f5320}.g3{background:#fbf0d9;color:#7a4f06}.g4{background:#fbeceb;color:#8c1d18}
+.lo{color:var(--red);font-weight:600}.hi{color:var(--grn);font-weight:600}
+.small{font-size:13px;color:var(--mut)}.exp{background:var(--grnbg);border-radius:8px;padding:6px 10px;font-size:14px;margin-top:6px}
+.ans{white-space:pre-wrap;background:#faf9f5;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:4px}
+.gb button{background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 10px;font-weight:500}.gb button.on{background:var(--ink);color:#fff}
+</style></head><body><div class="wrap">
+<header><h1>GRANO · Пульт аттестации</h1><div class="tabs" id="tabs"></div></header>
+<div id="app"></div></div>
+<script src="att-q.js"></script><script src="att-bank.js"></script>
+<script>
+const SB='https://qapsxeriquyidfxgtccj.supabase.co',KEY='sb_publishable_pkhdRyL8FhjAHaKgXmuh6Q_Oi0zlZ9S';
+const app=document.getElementById('app'),tabsEl=document.getElementById('tabs');
+let PIN=localStorage.getItem('att_pin')||'',DATA={tests:[],marks:[]},TAB='pult',CUR=localStorage.getItem('att_cur')||'';
+const CR=Object.fromEntries(ATT_CRIT.map(c=>[c[0],c]));
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+async function load(){DATA=await rpc('att_get',{p_pin:PIN})}
+function markOf(w,q){return DATA.marks.find(m=>m.waiter===w&&m.qid===q)}
+function names(){const s=new Set();DATA.tests.forEach(t=>s.add(t.waiter));DATA.marks.forEach(m=>s.add(m.waiter));return [...s].sort((a,b)=>a.localeCompare(b,'ru'))}
+function h32(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function order(pool,key){const r=rng(h32(CUR.toLowerCase()+'|'+key));const a=pool.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function offs(){try{return JSON.parse(localStorage.getItem('att_off_'+CUR))||{}}catch(e){return{}}}
+function slot(pool,key,n){const o=offs();const a=order(pool,key);const res=[];for(let i=0;i<n;i++){const k=key+i;const sh=o[k]||0;res.push({card:a[(i*1+sh*n)%a.length],k})}return res}
+function suggest(c,r,g){if(r>=2)return 0;if(r===1)return 1;if(!g)return null;if(g>=Math.ceil(c.green.length*0.6)&&g>=2)return 3;if(g>=2)return 2;return 1}
+
+function tabs(){tabsEl.innerHTML=[['pult','Пульт'],['test','Проверка теста'],['res','Итоги']].map(t=>'<button class="'+(TAB===t[0]?'on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('');tabsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;show()})}
+function pinScreen(msg){tabsEl.innerHTML='';app.innerHTML='<div class="card" style="max-width:360px"><p>Введите код доступа</p><div class="row"><input id="pin" inputmode="numeric" style="width:140px"><button id="ok">Войти</button></div><div class="err">'+esc(msg||'')+'</div></div>';
+ document.getElementById('ok').onclick=async()=>{PIN=document.getElementById('pin').value.trim();try{await load();localStorage.setItem('att_pin',PIN);show()}catch(e){pinScreen('Неверный код или нет связи')}}}
+async function show(){tabs();if(TAB==='pult')pult();else if(TAB==='test')testTab();else res()}
+
+function pult(){
+ let h='<div class="card"><div class="row"><b>Официант:</b><input id="wn" list="wl" placeholder="Имя и фамилия" value="'+esc(CUR)+'" style="flex:1;min-width:200px"><datalist id="wl">'+names().map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><button id="open">Открыть</button></div><div class="small" style="margin-top:6px">У каждого официанта свой набор вопросов. Отмечайте, что прозвучало: балл подскажется сам, сохраняется сразу.</div></div>';
+ if(!CUR){app.innerHTML=h;bindOpen();return}
+ const S=[];
+ S.push(['Станция 2 · Сценка «Гости пришли впервые» (запись на петличку)',[...ATT_SCENE.slice(0,4).map(c=>({card:c})),...slot(ATT_TWIST,'tw',1),{card:ATT_SCENE[4]}]]);
+ S.push(['Станция 3 · Найди ошибку',slot(ATT_ERR,'er',2)]);
+ S.push(['Станция 4 · Вопросы Кирилла Евгеньевича',slot(ATT_CHEF,'ch',2)]);
+ S.push(['Станция 5 · Вопросы Юли',slot(ATT_BAR,'br',2)]);
+ S.push(['Станция 6 · Ситуация из жизни',slot(ATT_SIT,'si',1)]);
+ S.push(['Станция 7 · Разговор о команде',ATT_TEAM.map(c=>({card:c}))]);
+ S.push(['Итог по беседе',ATT_LIVE.map(c=>({card:c}))]);
+ h+='<h2 style="margin:16px 0 0;font-size:20px">'+esc(CUR)+'</h2>';
+ S.forEach(([t,list])=>{h+='<div class="st">'+esc(t)+'</div>';list.forEach(it=>h+=cardHtml(it))});
+ app.innerHTML=h;bindOpen();
+ app.querySelectorAll('[data-card]').forEach(bindCard);
+}
+function bindOpen(){const go=()=>{CUR=document.getElementById('wn').value.trim();localStorage.setItem('att_cur',CUR);pult();window.scrollTo(0,0)};document.getElementById('open').onclick=go;document.getElementById('wn').onkeydown=e=>{if(e.key==='Enter')go()}}
+const ALL={};[ATT_SCENE,ATT_TWIST,ATT_ERR,ATT_CHEF,ATT_BAR,ATT_SIT,ATT_TEAM,ATT_LIVE].forEach(p=>p.forEach(c=>ALL[c.id]=c));
+function cardHtml(it){const c=it.card,m=markOf(CUR,c.id)||{};const red=m.red||[],grn=m.green||[];
+ return '<div class="card" data-card="'+c.id+'" data-k="'+(it.k||'')+'" data-man="'+(m.score!=null?1:0)+'" data-score="'+(m.score!=null?m.score:'')+'">'+
+ '<div class="row" style="justify-content:space-between"><div class="q">'+esc(c.q)+'</div>'+(it.k?'<button class="ghost" data-swap style="padding:4px 10px;font-size:13px">Другой вопрос</button>':'')+'</div>'+
+ '<div class="cols"><div class="box r"><h4>Нельзя (отметьте, если нарушил)</h4>'+c.red.map((x,i)=>'<label class="ck"><input type="checkbox" data-r="'+i+'"'+(red.includes(i)?' checked':'')+'>'+esc(x)+'</label>').join('')+'</div>'+
+ '<div class="box g"><h4>Засчитываем (любые варианты)</h4>'+c.green.map((x,i)=>'<label class="ck"><input type="checkbox" data-g="'+i+'"'+(grn.includes(i)?' checked':'')+'>'+esc(x)+'</label>').join('')+'</div></div>'+
+ '<div class="sc">'+[0,1,2,3].map(v=>'<button data-v="'+v+'">'+v+'</button>').join('')+'<span class="hint"></span></div>'+
+ '<textarea placeholder="Комментарий: что сказал, как держался (можно голосом)">'+esc(m.comment||'')+'</textarea><div class="saved"></div></div>'}
+function bindCard(el){const c=ALL[el.dataset.card];let man=el.dataset.man==='1',score=el.dataset.score===''?null:+el.dataset.score,timer;
+ const paint=()=>el.querySelectorAll('.sc button').forEach(b=>b.classList.toggle('on',+b.dataset.v===score));
+ const calc=()=>{const r=el.querySelectorAll('[data-r]:checked').length,g=el.querySelectorAll('[data-g]:checked').length,s=suggest(c,r,g);el.querySelector('.hint').textContent=s==null?'Отметьте, что прозвучало':'Подсказка: '+s+(man&&s!==score?' (вы поставили '+score+')':'');if(!man){score=s;paint()}};
+ const save=()=>{clearTimeout(timer);el.querySelector('.saved').textContent='…';timer=setTimeout(async()=>{
+  const red=[...el.querySelectorAll('[data-r]:checked')].map(x=>+x.dataset.r),green=[...el.querySelectorAll('[data-g]:checked')].map(x=>+x.dataset.g),comment=el.querySelector('textarea').value;
+  try{await rpc('att_mark_set',{p_pin:PIN,p_waiter:CUR,p_qid:c.id,p_crit:c.crit,p_score:score,p_red:red,p_green:green,p_comment:comment});
+   const i=DATA.marks.findIndex(m=>m.waiter===CUR&&m.qid===c.id);const m={waiter:CUR,qid:c.id,crit:c.crit,score,red,green,comment};if(i>=0)DATA.marks[i]=m;else DATA.marks.push(m);
+   el.querySelector('.saved').textContent='Сохранено'}catch(e){el.querySelector('.saved').innerHTML='<span style="color:var(--red)">Не сохранилось, проверьте интернет</span>'}},500)};
+ el.querySelectorAll('input[type=checkbox]').forEach(x=>x.onchange=()=>{calc();save()});
+ el.querySelectorAll('.sc button').forEach(b=>b.onclick=()=>{man=true;score=+b.dataset.v;paint();calc();save()});
+ el.querySelector('textarea').oninput=save;
+ const sw=el.querySelector('[data-swap]');if(sw)sw.onclick=()=>{const o=offs();o[el.dataset.k]=(o[el.dataset.k]||0)+1;localStorage.setItem('att_off_'+CUR,JSON.stringify(o));const y=window.scrollY;pult();window.scrollTo(0,y)};
+ paint();calc()}
+
+function testTab(){
+ if(!DATA.tests.length){app.innerHTML='<div class="card">Пока никто не отправил тест. Ссылка для официантов: <b>'+esc(location.href.replace(/attest-pult\.html.*/,'attest.html'))+'</b><div class="row" style="margin-top:8px"><button id="rl">Обновить</button></div></div>';document.getElementById('rl').onclick=async()=>{await load();show()};return}
+ let h='<div class="row"><button id="rl">Обновить</button><span class="small">Нажимайте «верно / частично / неверно». Имя можно исправить, чтобы оно совпало с именем в пульте.</span></div>';
+ DATA.tests.forEach(t=>{const g=t.grades||{};const done=t.answers.filter(a=>g[a.id]!=null).length;
+  h+='<div class="card" data-t="'+t.id+'"><div class="row" style="justify-content:space-between"><div class="row"><input data-name value="'+esc(t.waiter)+'" list="wl2"><button class="ghost" data-ren>Сохранить имя</button></div><span class="small">Проверено '+done+' из '+t.answers.length+' · <a href="#" data-del style="color:var(--red)">удалить</a></span></div>';
+  t.answers.forEach(a=>{h+='<div style="margin-top:12px"><div><b>'+esc(a.q)+'</b></div><div class="ans">'+esc(a.a)+'</div><div class="exp">Ответ: '+esc(ATT_A[a.id]||'—')+'</div><div class="gb row" style="margin-top:6px" data-id="'+a.id+'">'+[[3,'Верно'],[1,'Частично'],[0,'Неверно']].map(x=>'<button data-gv="'+x[0]+'" class="'+(g[a.id]===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div></div>'});
+  h+='</div>'});
+ h+='<datalist id="wl2">'+names().map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
+ app.innerHTML=h;document.getElementById('rl').onclick=async()=>{await load();show()};
+ app.querySelectorAll('[data-t]').forEach(el=>{const t=DATA.tests.find(x=>x.id==el.dataset.t);
+  const put=async()=>{await rpc('att_grade',{p_pin:PIN,p_id:t.id,p_grades:t.grades||{},p_waiter:t.waiter})};
+  el.querySelectorAll('.gb').forEach(gb=>gb.querySelectorAll('button').forEach(b=>b.onclick=async()=>{t.grades=t.grades||{};t.grades[gb.dataset.id]=+b.dataset.gv;gb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));try{await put()}catch(e){alert('Не сохранилось, проверьте интернет')}}));
+  el.querySelector('[data-ren]').onclick=async()=>{t.waiter=el.querySelector('[data-name]').value.trim();await put();show()};
+  el.querySelector('[data-del]').onclick=async e=>{e.preventDefault();if(!confirm('Удалить этот тест?'))return;await rpc('att_del_test',{p_pin:PIN,p_id:t.id});await load();show()}})
+}
+
+function compute(){const W={};const add=(w,cr,v,note)=>{W[w]=W[w]||{c:{},notes:[],reds:[]};(W[w].c[cr]=W[w].c[cr]||[]).push(v)};
+ DATA.tests.forEach(t=>{const g=t.grades||{};t.answers.forEach(a=>{if(g[a.id]!=null)add(t.waiter,ATT_TESTCAT[a.cat],g[a.id]/3)})});
+ DATA.marks.forEach(m=>{const c=ALL[m.qid];W[m.waiter]=W[m.waiter]||{c:{},notes:[],reds:[]};if(m.score!=null)add(m.waiter,m.crit,m.score/3);
+  if(m.comment&&m.comment.trim())W[m.waiter].notes.push((c?c.q.split(' · ')[0]+': ':'')+m.comment.trim());
+  if(c&&m.red&&m.red.length)W[m.waiter].reds.push(c.q.split(' · ').slice(1).join(' · ').slice(0,70)+' → '+m.red.map(i=>c.red[i]).join('; '))});
+ Object.values(W).forEach(o=>{o.p={};let s=0,ws=0;ATT_CRIT.forEach(([k,,w])=>{const a=o.c[k];if(a&&a.length){o.p[k]=Math.round(a.reduce((x,y)=>x+y,0)/a.length*100);s+=o.p[k]*w;ws+=w}});o.total=ws?Math.round(s/ws):null;
+  const t=o.total;o.grp=t==null?['—','']:t>=90?['Готов к большей ответственности','g1']:t>=75?['Соответствует','g2']:t>=60?['Доучить','g3']:['Не соответствует','g4']});return W}
+function res(){const W=compute(),N=Object.keys(W).sort((a,b)=>(W[b].total||0)-(W[a].total||0));
+ if(!N.length){app.innerHTML='<div class="card">Пока нет оценок.</div>';return}
+ let h='<div class="row" style="margin-bottom:8px"><button id="rl">Обновить</button><button class="ghost" id="cp">Скопировать итоги текстом</button><span class="small">Группы: 90%+ готов к ответственности · 75–89 соответствует · 60–74 доучить · ниже 60 не соответствует (пересдача через 2 недели)</span></div>';
+ h+='<div class="tw"><table><tr><th>Критерий (вес)</th>'+N.map(n=>'<th>'+esc(n)+'</th>').join('')+'<th>Команда</th></tr>';
+ ATT_CRIT.forEach(([k,l,w])=>{const vals=N.map(n=>W[n].p[k]);const av=vals.filter(v=>v!=null);h+='<tr><td>'+l+' ('+w+'%)</td>'+vals.map(v=>'<td class="'+(v==null?'':v<60?'lo':v>=85?'hi':'')+'">'+(v==null?'—':v+'%')+'</td>').join('')+'<td>'+(av.length?Math.round(av.reduce((a,b)=>a+b,0)/av.length)+'%':'—')+'</td></tr>'});
+ h+='<tr><td><b>Итог</b></td>'+N.map(n=>'<td><b>'+(W[n].total==null?'—':W[n].total+'%')+'</b></td>').join('')+'<td></td></tr>';
+ h+='<tr><td>Группа</td>'+N.map(n=>'<td><span class="pill '+W[n].grp[1]+'">'+W[n].grp[0]+'</span></td>').join('')+'<td></td></tr></table></div>';
+ const team=ATT_CRIT.map(([k,l])=>{const v=N.map(n=>W[n].p[k]).filter(x=>x!=null);return[l,v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null]}).filter(x=>x[1]!=null&&x[1]<70);
+ h+='<div class="card"><b>Где проседает вся команда (ниже 70%):</b> '+(team.length?team.map(x=>x[0]+' '+x[1]+'%').join(', '):'нет')+'</div>';
+ N.forEach(n=>{const o=W[n];const strong=ATT_CRIT.filter(([k])=>o.p[k]>=85).map(c=>c[1]),weak=ATT_CRIT.filter(([k])=>o.p[k]!=null&&o.p[k]<60).map(c=>c[1]);
+  h+='<div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:17px">'+esc(n)+'</b><span><b>'+(o.total==null?'—':o.total+'%')+'</b> <span class="pill '+o.grp[1]+'">'+o.grp[0]+'</span></span></div>'+
+  '<p><span class="hi">Сильные стороны:</span> '+(strong.join(', ')||'—')+'<br><span class="lo">Доучить:</span> '+(weak.join(', ')||'—')+'</p>'+
+  (o.reds.length?'<div class="small"><b>Нарушения:</b><br>'+o.reds.map(esc).join('<br>')+'</div>':'')+
+  (o.notes.length?'<div class="small" style="margin-top:6px"><b>Комментарии:</b><br>'+o.notes.map(esc).join('<br>')+'</div>':'')+'</div>'});
+ app.innerHTML=h;document.getElementById('rl').onclick=async()=>{await load();show()};
+ document.getElementById('cp').onclick=()=>{let t='Аттестация официантов GRANO\n\n';N.forEach(n=>{const o=W[n];t+=n+': '+(o.total==null?'—':o.total+'%')+' — '+o.grp[0]+'\n'+ATT_CRIT.map(([k,l])=>'  '+l+': '+(o.p[k]==null?'—':o.p[k]+'%')).join('\n')+'\n'+(o.reds.length?'  Нарушения: '+o.reds.join(' | ')+'\n':'')+(o.notes.length?'  Комментарии: '+o.notes.join(' | ')+'\n':'')+'\n'});
+  navigator.clipboard.writeText(t).then(()=>alert('Скопировано'),()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('Скопировано')})}
+}
+(async()=>{if(!PIN)return pinScreen();try{await load();show()}catch(e){pinScreen('Введите код')}})();
+</script></body></html>
