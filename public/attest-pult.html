@@ -113,18 +113,18 @@ function testTab(){
 }
 
 function compute(){const W={};const add=(w,cr,v,note)=>{W[w]=W[w]||{c:{},notes:[],reds:[]};(W[w].c[cr]=W[w].c[cr]||[]).push(v)};
- DATA.tests.forEach(t=>{const g=t.grades||{};t.answers.forEach(a=>{if(g[a.id]!=null)add(t.waiter,ATT_TESTCAT[a.cat],g[a.id]/3)})});
+ const BK={menu:'menu',bar:'bar',wine:'wine',std:'serv',koncept:'serv'};DATA.tests.forEach(t=>{const g=t.grades||{};t.answers.forEach(a=>{if(g[a.id]!=null){add(t.waiter,ATT_TESTCAT[a.cat],g[a.id]/3);const o=W[t.waiter];o.b=o.b||{};(o.b[BK[a.cat]]=o.b[BK[a.cat]]||[]).push(g[a.id]/3)}})});
  DATA.marks.forEach(m=>{const c=ALL[m.qid];W[m.waiter]=W[m.waiter]||{c:{},notes:[],reds:[]};if(m.score!=null)add(m.waiter,m.crit,m.score/3);
   if(m.comment&&m.comment.trim())W[m.waiter].notes.push((c?c.q.split(' · ')[0]+': ':'')+m.comment.trim());
   if(c&&m.red&&m.red.length)W[m.waiter].reds.push(c.q.split(' · ').slice(1).join(' · ').slice(0,70)+' → '+m.red.map(i=>c.red[i]).join('; '))});
  Object.values(W).forEach(o=>{o.p={};let s=0,ws=0;ATT_CRIT.forEach(([k,,w])=>{const a=o.c[k];if(a&&a.length){o.p[k]=Math.round(a.reduce((x,y)=>x+y,0)/a.length*100);s+=o.p[k]*w;ws+=w}});o.total=ws?Math.round(s/ws):null;
-  const t=o.total;o.grp=t==null?['—','']:t>=90?['Готов к большей ответственности','g1']:t>=75?['Соответствует','g2']:t>=60?['Доучить','g3']:['Не соответствует','g4']});return W}
+  o.bp={};Object.entries(o.b||{}).forEach(([k,a])=>o.bp[k]=Math.round(a.reduce((x,y)=>x+y,0)/a.length*100));const t=o.total;o.grp=t==null?['—','']:t>=90?['Готов к большей ответственности','g1']:t>=75?['Соответствует','g2']:t>=60?['Доучить','g3']:['Не соответствует','g4']});return W}
 function res(){const W=compute(),N=Object.keys(W).sort((a,b)=>(W[b].total||0)-(W[a].total||0));
  if(!N.length){app.innerHTML='<div class="card">Пока нет оценок.</div>';return}
  let h='<div class="row" style="margin-bottom:8px"><button id="rl">Обновить</button><button class="ghost" id="cp">Скопировать итоги текстом</button><span class="small">Группы: 90%+ готов к ответственности · 75–89 соответствует · 60–74 доучить · ниже 60 не соответствует (пересдача через 2 недели)</span></div>';
  h+='<div class="tw"><table><tr><th>Критерий (вес)</th>'+N.map(n=>'<th>'+esc(n)+'</th>').join('')+'<th>Команда</th></tr>';
  ATT_CRIT.forEach(([k,l,w])=>{const vals=N.map(n=>W[n].p[k]);const av=vals.filter(v=>v!=null);h+='<tr><td>'+l+' ('+w+'%)</td>'+vals.map(v=>'<td class="'+(v==null?'':v<60?'lo':v>=85?'hi':'')+'">'+(v==null?'—':v+'%')+'</td>').join('')+'<td>'+(av.length?Math.round(av.reduce((a,b)=>a+b,0)/av.length)+'%':'—')+'</td></tr>'});
- h+='<tr><td><b>Итог</b></td>'+N.map(n=>'<td><b>'+(W[n].total==null?'—':W[n].total+'%')+'</b></td>').join('')+'<td></td></tr>';
+ h+='<tr><td colspan="'+(N.length+2)+'" class="small" style="text-align:left;background:#faf9f5">Тест по блокам</td></tr>';ATT_BLOCKS.forEach(([k,l])=>{h+='<tr><td>Тест: '+l+'</td>'+N.map(n=>{const v=(W[n].bp||{})[k];return '<td class="'+(v==null?'':v<60?'lo':v>=85?'hi':'')+'">'+(v==null?'—':v+'%')+'</td>'}).join('')+'<td></td></tr>'});h+='<tr><td><b>Итог</b></td>'+N.map(n=>'<td><b>'+(W[n].total==null?'—':W[n].total+'%')+'</b></td>').join('')+'<td></td></tr>';
  h+='<tr><td>Группа</td>'+N.map(n=>'<td><span class="pill '+W[n].grp[1]+'">'+W[n].grp[0]+'</span></td>').join('')+'<td></td></tr></table></div>';
  const team=ATT_CRIT.map(([k,l])=>{const v=N.map(n=>W[n].p[k]).filter(x=>x!=null);return[l,v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null]}).filter(x=>x[1]!=null&&x[1]<70);
  h+='<div class="card"><b>Где проседает вся команда (ниже 70%):</b> '+(team.length?team.map(x=>x[0]+' '+x[1]+'%').join(', '):'нет')+'</div>';
@@ -134,7 +134,7 @@ function res(){const W=compute(),N=Object.keys(W).sort((a,b)=>(W[b].total||0)-(W
   (o.reds.length?'<div class="small"><b>Нарушения:</b><br>'+o.reds.map(esc).join('<br>')+'</div>':'')+
   (o.notes.length?'<div class="small" style="margin-top:6px"><b>Комментарии:</b><br>'+o.notes.map(esc).join('<br>')+'</div>':'')+'</div>'});
  app.innerHTML=h;document.getElementById('rl').onclick=async()=>{await load();show()};
- document.getElementById('cp').onclick=()=>{let t='Аттестация официантов GRANO\n\n';N.forEach(n=>{const o=W[n];t+=n+': '+(o.total==null?'—':o.total+'%')+' — '+o.grp[0]+'\n'+ATT_CRIT.map(([k,l])=>'  '+l+': '+(o.p[k]==null?'—':o.p[k]+'%')).join('\n')+'\n'+(o.reds.length?'  Нарушения: '+o.reds.join(' | ')+'\n':'')+(o.notes.length?'  Комментарии: '+o.notes.join(' | ')+'\n':'')+'\n'});
+ document.getElementById('cp').onclick=()=>{let t='Аттестация официантов GRANO\n\n';N.forEach(n=>{const o=W[n];t+=n+': '+(o.total==null?'—':o.total+'%')+' — '+o.grp[0]+'\n'+ATT_BLOCKS.map(([k,l])=>'  Тест '+l+': '+((o.bp||{})[k]==null?'—':o.bp[k]+'%')).join('\n')+'\n'+ATT_CRIT.map(([k,l])=>'  '+l+': '+(o.p[k]==null?'—':o.p[k]+'%')).join('\n')+'\n'+(o.reds.length?'  Нарушения: '+o.reds.join(' | ')+'\n':'')+(o.notes.length?'  Комментарии: '+o.notes.join(' | ')+'\n':'')+'\n'});
   navigator.clipboard.writeText(t).then(()=>alert('Скопировано'),()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();alert('Скопировано')})}
 }
 (async()=>{if(!PIN)return pinScreen();try{await load();show()}catch(e){pinScreen('Введите код')}})();
