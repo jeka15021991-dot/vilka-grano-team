@@ -34,7 +34,7 @@ th,td{border-bottom:1px solid var(--line);padding:8px;text-align:center;font-siz
 </style></head><body><div class="wrap">
 <header><h1>GRANO · Пульт аттестации</h1><div class="tabs" id="tabs"></div></header>
 <div id="app"></div></div>
-<script src="att-q.js"></script><script src="att-bank.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="att-q.js"></script><script src="att-bank.js"></script>
 <script>
 const SB='https://qapsxeriquyidfxgtccj.supabase.co',KEY='sb_publishable_pkhdRyL8FhjAHaKgXmuh6Q_Oi0zlZ9S';
 const app=document.getElementById('app'),tabsEl=document.getElementById('tabs');
@@ -52,10 +52,16 @@ function offs(){try{return JSON.parse(localStorage.getItem('att_off_'+CUR))||{}}
 function slot(pool,key,n){const o=offs();const a=order(pool,key);const res=[];for(let i=0;i<n;i++){const k=key+i;const sh=o[k]||0;res.push({card:a[(i*1+sh*n)%a.length],k})}return res}
 function suggest(c,r,g){if(r>=2)return 0;if(r===1)return 1;if(!g)return null;if(g>=Math.ceil(c.green.length*0.6)&&g>=2)return 3;if(g>=2)return 2;return 1}
 
-function tabs(){tabsEl.innerHTML=[['pult','Пульт'],['test','Проверка теста'],['res','Итоги']].map(t=>'<button class="'+(TAB===t[0]?'on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('');tabsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;show()})}
+function tabs(){tabsEl.innerHTML=[['qr','QR для официанта'],['pult','Пульт'],['test','Проверка теста'],['res','Итоги']].map(t=>'<button class="'+(TAB===t[0]?'on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('');tabsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;show()})}
 function pinScreen(msg){tabsEl.innerHTML='';app.innerHTML='<div class="card" style="max-width:360px"><p>Введите код доступа</p><div class="row"><input id="pin" inputmode="numeric" style="width:140px"><button id="ok">Войти</button></div><div class="err">'+esc(msg||'')+'</div></div>';
  document.getElementById('ok').onclick=async()=>{PIN=document.getElementById('pin').value.trim();try{await load();localStorage.setItem('att_pin',PIN);show()}catch(e){pinScreen('Неверный код или нет связи')}}}
-async function show(){tabs();if(TAB==='pult')pult();else if(TAB==='test')testTab();else res()}
+async function show(){tabs();if(TAB==='qr')qr();else if(TAB==='pult')pult();else if(TAB==='test')testTab();else res()}
+
+async function qr(){app.innerHTML='<div class="card" style="text-align:center"><p>Создаю одноразовый код…</p></div>';
+ try{const code=await rpc('att_new_token',{p_pin:PIN});const url=location.href.replace(/attest-pult\.html.*/,'attest.html')+'?t='+code;
+  app.innerHTML='<div class="card" style="text-align:center"><h2 style="margin:0 0 6px;font-size:20px">Отсканируйте камерой телефона</h2><div id="qrb" style="display:inline-block;background:#fff;padding:14px;border-radius:12px"></div><p style="font-size:22px;letter-spacing:3px;margin:8px 0"><b>'+code+'</b></p><p class="small">Код одноразовый: по нему можно отправить тест только один раз, действует 12 часов.<br>Если QR не сканируется: '+esc(url)+'</p><div class="row" style="justify-content:center"><button id="nx">Следующий официант</button></div></div>';
+  new QRCode(document.getElementById('qrb'),{text:url,width:280,height:280,correctLevel:QRCode.CorrectLevel.M});document.getElementById('nx').onclick=qr}
+ catch(e){app.innerHTML='<div class="card">Не получилось создать код. Проверьте интернет и нажмите ещё раз.<br><br><button id="nx">Ещё раз</button></div>';document.getElementById('nx').onclick=qr}}
 
 function pult(){
  let h='<div class="card"><div class="row"><b>Официант:</b><input id="wn" list="wl" placeholder="Имя и фамилия" value="'+esc(CUR)+'" style="flex:1;min-width:200px"><datalist id="wl">'+names().map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><button id="open">Открыть</button></div><div class="small" style="margin-top:6px">У каждого официанта свой набор вопросов. Отмечайте, что прозвучало: балл подскажется сам, сохраняется сразу.</div></div>';

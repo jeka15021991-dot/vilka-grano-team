@@ -20,7 +20,7 @@ button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px 18p
 <script src="att-q.js"></script>
 <script>
 const SB='https://qapsxeriquyidfxgtccj.supabase.co',KEY='sb_publishable_pkhdRyL8FhjAHaKgXmuh6Q_Oi0zlZ9S';
-const app=document.getElementById('app');const LS='att_test_v2';
+const app=document.getElementById('app');const TOK=(new URLSearchParams(location.search).get('t')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const LS='att_test_v3_'+TOK;
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const BL=[['Кухня',['menu'],10],['Бар',['bar'],8],['Винная карта',['wine'],6],['Сервис и концепция',['koncept','std'],8],['Ситуация с гостем',['sit'],1]];
@@ -39,12 +39,15 @@ function render(){
   if(empty.length){e.textContent='Ответьте на все вопросы: пропущены '+empty.join(', ');return}
   const b=document.getElementById('send');b.disabled=true;b.textContent='Отправляю…';
   const answers=st.qs.map((q,i)=>({id:q[0],cat:q[1],q:q[2],a:st.ans[i].trim()}));
-  try{const r=await fetch(SB+'/rest/v1/rpc/att_submit_test',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_waiter:st.name,p_answers:answers})});
-   if(!r.ok)throw new Error(r.status);st.sent=true;save();render()}
+  try{const r=await fetch(SB+'/rest/v1/rpc/att_submit_test',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_waiter:st.name,p_answers:answers,p_code:TOK})});
+   if(!r.ok){const tx=await r.text();if(tx.includes('token')){e.textContent='Код доступа уже использован или устарел. Подойдите к сервис-менеджеру.';b.disabled=false;b.textContent='Отправить ответы';return}throw new Error(r.status)}st.sent=true;save();render()}
   catch(x){b.disabled=false;b.textContent='Отправить ответы';e.textContent='Не получилось отправить. Проверьте интернет и нажмите ещё раз.'}
  }
 }
-if(st&&st.qs){render()}else{
+async function chk(){try{const r=await fetch(SB+'/rest/v1/rpc/att_check_token',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:TOK})});return r.ok&&(await r.json())===true}catch(e){return null}}
+function closed(msg){app.innerHTML='<h1>GRANO · Аттестация</h1><div class="card done"><p>'+msg+'</p></div>'}
+if(!TOK){closed('Чтобы начать тест, отсканируйте QR-код у сервис-менеджера.')}
+else if(st&&st.qs){render()}else{chk().then(ok=>{if(ok===false)closed('Этот QR-код уже использован или устарел. Подойдите к сервис-менеджеру за новым.')});
  document.getElementById('go').onclick=()=>{const n=document.getElementById('nm').value.trim();if(n.length<3){document.getElementById('e0').textContent='Введите имя и фамилию';return}
   st={name:n,qs:pick(),ans:[],sent:false};save();render();window.scrollTo(0,0)};
  document.getElementById('nm').addEventListener('input',()=>document.getElementById('e0').textContent='');
