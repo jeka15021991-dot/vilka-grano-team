@@ -104,13 +104,15 @@ function bindCard(el){const c=ALL[el.dataset.card];let man=el.dataset.man==='1',
 
 function testTab(){
  if(!DATA.tests.length){app.innerHTML='<div class="card">Пока никто не отправил тест. Ссылка для официантов: <b>'+esc(location.href.replace(/attest-pult\.html.*/,'attest.html'))+'</b><div class="row" style="margin-top:8px"><button id="rl">Обновить</button></div></div>';document.getElementById('rl').onclick=async()=>{await load();show()};return}
- let h='<div class="row"><button id="rl">Обновить</button><span class="small">Нажимайте «верно / частично / неверно». Имя можно исправить, чтобы оно совпало с именем в пульте.</span></div>';
- DATA.tests.forEach(t=>{const g=t.grades||{};const done=t.answers.filter(a=>g[a.id]!=null).length;
+ if(!window.SELT||!DATA.tests.find(x=>x.id==SELT))window.SELT=DATA.tests[0].id;
+ let h='<div class="row"><button id="rl">Обновить</button><span class="small">Сдали тест: '+DATA.tests.length+'. Выберите официанта:</span></div><div class="row" style="margin:8px 0">'+DATA.tests.map(t=>{const g=t.grades||{};const d=t.answers.filter(a=>g[a.id]!=null).length;return '<button class="'+(t.id==SELT?'':'ghost')+'" data-sel="'+t.id+'">'+esc(t.waiter)+' · '+d+'/'+t.answers.length+'</button>'}).join('')+'</div><div class="small">Нажимайте «верно / частично / неверно». Имя можно исправить, чтобы оно совпало с именем в пульте.</div>';
+ DATA.tests.filter(t=>t.id==SELT).forEach(t=>{const g=t.grades||{};const done=t.answers.filter(a=>g[a.id]!=null).length;
   h+='<div class="card" data-t="'+t.id+'"><div class="row" style="justify-content:space-between"><div class="row"><input data-name value="'+esc(t.waiter)+'" list="wl2"><button class="ghost" data-ren>Сохранить имя</button></div><span class="small">Проверено '+done+' из '+t.answers.length+' · <a href="#" data-del style="color:var(--red)">удалить</a></span></div>';
   t.answers.forEach(a=>{h+='<div style="margin-top:12px"><div><b>'+esc(a.q)+'</b></div><div class="ans">'+esc(a.a)+'</div><div class="exp">Ответ: '+esc(ATT_A[a.id]||'—')+'</div><div class="gb row" style="margin-top:6px" data-id="'+a.id+'">'+[[3,'Верно'],[1,'Частично'],[0,'Неверно']].map(x=>'<button data-gv="'+x[0]+'" class="'+(g[a.id]===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div></div>'});
   h+='</div>'});
  h+='<datalist id="wl2">'+names().map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>';
  app.innerHTML=h;document.getElementById('rl').onclick=async()=>{await load();show()};
+ app.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{window.SELT=+b.dataset.sel;testTab();window.scrollTo(0,0)});
  app.querySelectorAll('[data-t]').forEach(el=>{const t=DATA.tests.find(x=>x.id==el.dataset.t);
   const put=async()=>{await rpc('att_grade',{p_pin:PIN,p_id:t.id,p_grades:t.grades||{},p_waiter:t.waiter})};
   el.querySelectorAll('.gb').forEach(gb=>gb.querySelectorAll('button').forEach(b=>b.onclick=async()=>{t.grades=t.grades||{};t.grades[gb.dataset.id]=+b.dataset.gv;gb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));try{await put()}catch(e){alert('Не сохранилось, проверьте интернет')}}));
