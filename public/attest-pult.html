@@ -121,7 +121,7 @@ function testTab(){
 }
 
 function compute(){const W={};const add=(w,cr,v,note)=>{W[w]=W[w]||{c:{},notes:[],reds:[]};(W[w].c[cr]=W[w].c[cr]||[]).push(v)};
- const BK={menu:'menu',bar:'bar',wine:'wine',std:'serv',koncept:'serv',sit:'sit'};DATA.tests.forEach(t=>{const g=t.grades||{};t.answers.forEach(a=>{if(g[a.id]!=null){add(t.waiter,ATT_TESTCAT[a.cat],g[a.id]/3);const o=W[t.waiter];o.b=o.b||{};(o.b[BK[a.cat]]=o.b[BK[a.cat]]||[]).push(g[a.id]/3)}})});
+ const BK={menu:'menu',bar:'bar',wine:'wine',std:'serv',koncept:'serv',sit:'sit',algo:'algo'};DATA.tests.forEach(t=>{const g=t.grades||{};t.answers.forEach(a=>{if(g[a.id]!=null){add(t.waiter,ATT_TESTCAT[a.cat],g[a.id]/3);const o=W[t.waiter];o.b=o.b||{};(o.b[BK[a.cat]]=o.b[BK[a.cat]]||[]).push(g[a.id]/3)}})});
  DATA.marks.forEach(m=>{const c=ALL[m.qid];W[m.waiter]=W[m.waiter]||{c:{},notes:[],reds:[]};if(m.score!=null)add(m.waiter,m.crit,m.score/3);
   if(m.comment&&m.comment.trim())W[m.waiter].notes.push((c?c.q.split(' · ')[0]+': ':'')+m.comment.trim());
   if(c&&m.red&&m.red.length)W[m.waiter].reds.push(c.q.split(' · ').slice(1).join(' · ').slice(0,70)+' → '+m.red.map(i=>c.red[i]).join('; '))});

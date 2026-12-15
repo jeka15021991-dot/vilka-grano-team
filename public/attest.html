@@ -23,8 +23,8 @@ const SB='https://qapsxeriquyidfxgtccj.supabase.co',KEY='sb_publishable_pkhdRyL8
 const app=document.getElementById('app');const TOK=(new URLSearchParams(location.search).get('t')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const LS='att_test_v3_'+TOK;
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const BL=[['Кухня',['menu'],10],['Бар',['bar'],8],['Винная карта',['wine'],6],['Сервис и концепция',['koncept','std'],8],['Ситуация с гостем',['sit'],1]];
-function pick(){const by=c=>shuffle(ATT_Q.filter(q=>q[1]===c));const out=[];BL.forEach(b=>{let a=b[1].length>1?[...by('koncept').slice(0,3),...by('std').slice(0,5)]:by(b[1][0]).slice(0,b[2]);out.push(...shuffle(a).map(q=>q.concat([b[0]])))});return out}
+const BL=[['Кухня',['menu'],10],['Бар',['bar'],8],['Винная карта',['wine'],6],['Алгоритм обслуживания',['algo'],5],['Сервис и концепция',['koncept','std'],6],['Ситуация с гостем',['sit'],1]];
+function pick(){const by=c=>shuffle(ATT_Q.filter(q=>q[1]===c));const out=[];BL.forEach(b=>{let a=b[1].length>1?[...by('koncept').slice(0,3),...by('std').slice(0,3)]:b[1][0]==='algo'?[ATT_Q.find(q=>q[0]==='a1'),ATT_Q.find(q=>q[0]==='a6'),...by('algo').filter(q=>q[0]!=='a1'&&q[0]!=='a6').slice(0,3)]:by(b[1][0]).slice(0,b[2]);out.push(...shuffle(a).map(q=>q.concat([b[0]])))});return out}
 let st=null;try{st=JSON.parse(localStorage.getItem(LS))}catch(e){}
 function save(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
 function render(){

@@ -18,7 +18,7 @@ input,button{font:inherit;padding:10px;border-radius:9px;border:1px solid var(--
 const SB='https://qapsxeriquyidfxgtccj.supabase.co',KEY='sb_publishable_pkhdRyL8FhjAHaKgXmuh6Q_Oi0zlZ9S';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(){
- const T=[['menu','Тест · Кухня'],['bar','Тест · Бар'],['wine','Тест · Винная карта'],['koncept','Тест · Концепция'],['std','Тест · Сервис'],['sit','Тест · Ситуация с гостем (письменно)']];
+ const T=[['menu','Тест · Кухня'],['bar','Тест · Бар'],['wine','Тест · Винная карта'],['koncept','Тест · Концепция'],['algo','Тест · Алгоритм обслуживания'],['std','Тест · Сервис'],['sit','Тест · Ситуация с гостем (письменно)']];
  const P=[['Сценка: этапы',ATT_SCENE],['Сценка: повороты',ATT_TWIST],['Найди ошибку',ATT_ERR],['Вопросы шеф-повара',ATT_CHEF],['Вопросы шеф-бармена',ATT_BAR],['Ситуации из жизни',ATT_SIT],['Разговор о команде',ATT_TEAM],['Итог по беседе',ATT_LIVE]];
  let nav='',h='<h1>Все вопросы аттестации</h1><p class="small">Номер у каждого вопроса (например, m12) — по нему удобно писать правки: «m12 убрать», «b5 исправить ответ на …».</p>',n=0;
  T.forEach(([c,l])=>{const qs=ATT_Q.filter(q=>q[1]===c);n++;nav+='<a href="#s'+n+'">'+l.replace('Тест · ','')+' ('+qs.length+')</a>';
